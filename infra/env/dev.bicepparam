@@ -6,7 +6,7 @@ param myObjectId = readEnvironmentVariable('MY_OBJECT_ID', '')
 param myUpn = readEnvironmentVariable('MY_UPN', '')
 param myIp = readEnvironmentVariable('MY_IP', '')
 
-param embeddingModel = 'text-embedding-3-small'
+param embeddingModelName = 'text-embedding-3-small'
 param embeddingModelVersion = '1'
 param chatModelName = 'gpt-4.1-mini'
 param chatModelVersion = '2025-04-14'

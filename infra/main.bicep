@@ -10,7 +10,7 @@ param myUpn string
 @description('Public IP for the firewall rule')
 param myIp string
 
-param embeddingModel string
+param embeddingModelName string
 param embeddingModelVersion string
 param chatModelName string
 param chatModelVersion string
@@ -19,10 +19,10 @@ param chatModelVersion string
 param apiImage string = ''
 
 var suffix = take(uniqueString(subscription().id, environmentName), 6)
-var tags = {app: 'kjcookie', env: environmentName, managedBy: 'bicep'}
+var tags = {app: 'cookie', env: environmentName, managedBy: 'bicep'}
 
 resource rg 'Microsoft.Resources/resourceGroups@2025-04-01' = {
-  name: 'rg-kjcookie-${environmentName}'
+  name: 'rg-cookie-${environmentName}'
   location: location
   tags: tags
 }
@@ -33,7 +33,24 @@ module monitoring 'modules/monitoring.bicep' = {
   params: {
     location: location
     tags: tags
-    logName: 'log-kjcookie-${environmentName}'
-    appiName: 'appi-kjcookie-${environmentName}'
+    logName: 'log-cookie-${environmentName}'
+    appiName: 'appi-cookie-${environmentName}'
   }
 }
+
+module ai 'modules/ai.bicep' = {
+  name: 'ai'
+  scope: rg
+  params: {
+    location: location
+    tags: tags
+    name: 'ai-cookie-${environmentName}-${suffix}'
+    myObjectId: myObjectId
+    embeddingModelName: embeddingModelName
+    embeddingModelVersion: embeddingModelVersion
+    chatModelName: chatModelName
+    chatModelVersion: chatModelVersion
+  }
+}
+
+output aiEndpoint string = ai.outputs.endpoint
