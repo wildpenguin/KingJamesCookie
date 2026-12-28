@@ -53,4 +53,18 @@ module ai 'modules/ai.bicep' = {
   }
 }
 
+module postgres 'modules/postgres.bicep' = {
+  name: 'postgres'
+  scope: rg
+  params: {
+    location: location
+    tags: tags
+    name: 'psql-rag-${environmentName}-${suffix}'
+    myObjectId: myObjectId
+    myUpn: myUpn
+    myIp: myIp
+  }
+}
+
 output aiEndpoint string = ai.outputs.endpoint
+output pgHost string = postgres.outputs.host
