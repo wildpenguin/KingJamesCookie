@@ -66,5 +66,18 @@ module postgres 'modules/postgres.bicep' = {
   }
 }
 
+module registry 'modules/registry.bicep' = {
+  name: 'registry'
+  scope: rg
+  params: {
+    location: location
+    tags: tags
+    name: 'rcookie${environmentName}${suffix}'
+    myObjectId: myObjectId
+  }
+}
+
 output aiEndpoint string = ai.outputs.endpoint
 output pgHost string = postgres.outputs.host
+output acrName string = registry.outputs.name
+output acrLoginServer string = registry.outputs.loginServer
