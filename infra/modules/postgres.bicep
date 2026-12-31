@@ -39,7 +39,7 @@ resource admin 'Microsoft.DBforPostgreSQL/flexibleServers/administrators@2026-10
 
 resource db 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2026-10-01' = {
   parent: pg
-  name: 'ragdb'
+  name: 'cookiedb'
   dependsOn: [ admin ]
 }
 

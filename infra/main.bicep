@@ -59,7 +59,7 @@ module postgres 'modules/postgres.bicep' = {
   params: {
     location: location
     tags: tags
-    name: 'psql-rag-${environmentName}-${suffix}'
+    name: 'psql-cookie-${environmentName}-${suffix}'
     myObjectId: myObjectId
     myUpn: myUpn
     myIp: myIp
@@ -74,6 +74,25 @@ module registry 'modules/registry.bicep' = {
     tags: tags
     name: 'rcookie${environmentName}${suffix}'
     myObjectId: myObjectId
+  }
+}
+
+module app 'modules/app.bicep' = if (!empty(apiImage)) {
+  name: 'app'
+  scope: rg
+  params: {
+    location: location
+    tags: tags
+    envName: 'cae-cookie-${environmentName}'
+    appName: 'ca-cookie-api-${environmentName}'
+    identityName: 'id-cookie-api-${environmentName}'
+    logName: monitoring.outputs.logName
+    acrName: registry.outputs.name
+    aiName: ai.outputs.name
+    aiEndpoint: ai.outputs.endpoint
+    pgHost: postgres.outputs.host
+    appInsightsConnectionString: monitoring.outputs.appInsightsConnectionString
+    image: apiImage
   }
 }
 
